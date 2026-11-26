@@ -79,7 +79,7 @@ export default function AppHeader() {
 
     <Drawer
       placement="right"
-      bodyStyle={{ overflow: 'auto', maxHeight: '100vh' }}
+      style={{ overflow: 'auto', maxHeight: '100vh' }}
       title="Add asset"
       onClose={() => setDrawer(false)}
       open={drawer}
