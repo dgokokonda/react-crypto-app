@@ -1,9 +1,10 @@
 import { useState, useEffect, type CSSProperties } from 'react';
-import { Layout, Select, Space, Button, Modal, Drawer } from "antd";
+import { Layout, Select, Space, Button, Modal, Drawer, Switch } from "antd";
 import { useCrypto } from '../../context/crypto-context';
 import type { CryptoCoin } from '../../types';
 import CoinInfoModal from '../common/CoinInfoModal';
 import AssetForm from '../common/AssetForm';
+import { useTheme } from '@/context/theme-context';
 
 const headerStyle: CSSProperties = {
   width: '100%',
@@ -21,6 +22,7 @@ const headerStyle: CSSProperties = {
 
 export default function AppHeader() {
   const { crypto } = useCrypto()
+  const { theme, setTheme } = useTheme()
   const [select, setSelect] = useState(false)
   const [drawer, setDrawer] = useState(false)
   const [coin, setCoin] = useState<CryptoCoin | null>(null)
@@ -35,6 +37,11 @@ export default function AppHeader() {
     document.addEventListener('keypress', keypress)
     return () => document.removeEventListener('keypress', keypress)
   }, [])
+
+  const onChange = (checked: boolean) => {
+    console.log(`switch to ${checked}`, theme);
+    setTheme(checked ? 'light' : 'dark')
+  };
 
   function handleSelect(value: string) {
     const selected = crypto.find(c => c.id === value)
@@ -68,6 +75,10 @@ export default function AppHeader() {
         </Space>
       )}
     />
+    <span className="theme-mode">
+      Theme:
+      <Switch checkedChildren="light" unCheckedChildren="dark" defaultChecked onChange={onChange} style={{ marginLeft: '4px' }} />
+    </span>
 
     <Button type="primary" onClick={() => setDrawer(true)}>
       Add asset

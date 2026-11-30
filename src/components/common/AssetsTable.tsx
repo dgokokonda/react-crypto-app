@@ -2,6 +2,7 @@ import React from 'react';
 import { Table } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { useCrypto } from '../../context/crypto-context';
+import { useTheme } from '@/context/theme-context';
 
 interface DataType {
   key: React.Key;
@@ -33,7 +34,8 @@ const columns: TableColumnsType<DataType> = [
 
 export default function AssetsTable() {
   const { assets } = useCrypto()
+  const { theme } = useTheme()
   const dataSource = assets.map(a => ({ key: a.id, name: a.name ?? '', price: a.price, amount: a.amount }))
 
-  return <Table<DataType> columns={columns} dataSource={dataSource} pagination={false} />;
+  return <Table<DataType> columns={columns} dataSource={dataSource} pagination={false} rowClassName={`${theme}-theme`} />;
 }

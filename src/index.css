@@ -12,3 +12,29 @@
   overflow-x: hidden;
   max-width: 100vw;
 }
+
+.dark {
+  .ant-layout {
+    background: #26252b;
+  }
+
+  .ant-drawer-section {
+    background: #2b2f6a;
+
+    .ant-result-title,
+    .ant-result-subtitle,
+    .ant-drawer-title,
+    .ant-drawer-close {
+      color: #fff;
+    }
+  }
+
+  .ant-modal-container,
+  .ant-select,
+  .ant-select-dropdown,
+  .ant-input-number,
+  .ant-picker,
+  .ant-input-number-status-error:not(.ant-input-number-disabled) {
+    background-color: #8380df;
+  }
+}
