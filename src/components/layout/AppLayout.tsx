@@ -4,7 +4,6 @@ import AppSider from "./AppSider";
 import AppContent from "./AppContent";
 import { useCrypto } from "../../context/crypto-context";
 import { useTheme } from "../../context/theme-context";
-import CounterDemo from "../demo/CounterDemo";
 
 export default function AppLayout() {
   const { loading } = useCrypto()
@@ -16,7 +15,6 @@ export default function AppLayout() {
     <Layout className={theme}>
       <AppHeader />
       <Layout>
-        <CounterDemo />
         <AppSider />
         <AppContent />
       </Layout>

@@ -38,3 +38,9 @@
     background-color: #8380df;
   }
 }
+
+.ant-table-row {
+  &.dark-theme {
+    background-color: #8380df;
+  }
+}
