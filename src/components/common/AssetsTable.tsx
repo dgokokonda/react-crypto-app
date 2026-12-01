@@ -1,7 +1,7 @@
 import React from 'react';
 import { Table } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { useCrypto } from '../../context/crypto-context';
+import { useCrypto } from "@/store/cryptoStore";
 import { useTheme } from '@/context/theme-context';
 
 interface DataType {

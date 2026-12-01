@@ -1,4 +1,4 @@
-import { useCrypto } from '../../context/crypto-context';
+import { useCrypto } from "@/store/cryptoStore";
 import { Card, Typography, Listy, Tag } from "antd";
 import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
 import { capitalize } from '../../utils'
@@ -49,7 +49,7 @@ export default function AppSider() {
         <Card key={asset.id} style={cardStyle} bordered={false} bodyStyle={{ padding: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
             <div>
-              <Typography.Text style={{ color: '#f5f5f5', fontWeight: 'Bold', fontSize: '0.875rem', marginBottom: '0.25rem', marginRight: '0.5rem' }}>{capitalize(asset.id)}</Typography.Text>
+              <Typography.Text style={{ color: '#f5f5f5', fontWeight: 'Bold', fontSize: '0.875rem', marginBottom: '0.25rem', marginRight: '0.5rem' }}>{capitalize(asset?.name || asset.id)}</Typography.Text>
               <Typography.Text style={{ fontSize: '1.5rem', fontWeight: 600, color: '#fff' }}>${asset.totalAmount.toFixed(2)}</Typography.Text>
             </div>
             <div style={{ textAlign: 'right' }}>

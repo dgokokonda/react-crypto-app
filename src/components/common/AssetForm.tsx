@@ -1,8 +1,10 @@
 import { useRef, useState } from "react"
 import { Select, Space, Divider, Form, Button, InputNumber, DatePicker, Result } from "antd"
 import type { Asset, CryptoCoin } from "../../types"
-import { useCrypto } from "../../context/crypto-context"
+import { useCrypto } from "@/store/cryptoStore";
 import CoinInfo from "./CoinInfo"
+import { v4 as uuid } from 'uuid';
+import { capitalize } from "@/utils";
 
 interface AssetFormProps {
   onClose: () => void
@@ -74,7 +76,8 @@ export default function AssetForm({ onClose }: AssetFormProps) {
 
   function onFinish(values: Asset) {
     const newAsset: Asset = {
-      id: coin!.id,
+      id: `${coin!.id}_${uuid()}`,
+      name: capitalize(coin!.id),
       amount: values.amount,
       price: values.price,
       date: (values.date?.$d ?? new Date()) as Date & { $d: Date }

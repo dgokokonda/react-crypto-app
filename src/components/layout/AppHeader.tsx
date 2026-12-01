@@ -1,6 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react';
 import { Layout, Select, Space, Button, Modal, Drawer, Switch } from "antd";
-import { useCrypto } from '../../context/crypto-context';
+import { useCrypto } from "@/store/cryptoStore";
 import type { CryptoCoin } from '../../types';
 import CoinInfoModal from '../common/CoinInfoModal';
 import AssetForm from '../common/AssetForm';

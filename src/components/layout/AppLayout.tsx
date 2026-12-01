@@ -2,7 +2,7 @@ import { Layout, Spin } from "antd";
 import AppHeader from './AppHeader';
 import AppSider from "./AppSider";
 import AppContent from "./AppContent";
-import { useCrypto } from "../../context/crypto-context";
+import { useCrypto } from "@/store/cryptoStore";
 import { useTheme } from "../../context/theme-context";
 
 export default function AppLayout() {

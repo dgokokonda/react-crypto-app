@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layout, Typography } from "antd";
-import { useCrypto } from '../../context/crypto-context';
+import { useCrypto } from "@/store/cryptoStore";
 import type { CryptoCoin } from '../../types';
 import PortfolioChart from '../common/PortfolioChart';
 import AssetsTable from '../common/AssetsTable';
@@ -25,7 +25,7 @@ export default function AppContent() {
   return <Layout.Content style={contentStyle}>
     <Typography.Title level={3} style={{ textAlign: 'center', color: '#fff' }}>
       Portfolio: {
-        assets.map(asset => asset.amount * cryptoPriceMap[asset.id])
+        assets.map(asset => asset.amount * cryptoPriceMap[asset.id.split('_')[0]])
           .reduce((acc, v) => acc + v, 0)
           .toFixed(2)
       }$
