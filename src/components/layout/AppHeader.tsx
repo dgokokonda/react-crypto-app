@@ -1,6 +1,7 @@
-import { useState, useEffect, type CSSProperties } from 'react';
-import { Layout, Select, Space, Button, Modal, Drawer, Switch } from "antd";
+﻿import { useState, useEffect, type CSSProperties } from 'react';
+import { Layout, Select, Space, Button, Modal, Drawer, Switch, Menu } from "antd";
 import { useCrypto } from "@/store/cryptoStore";
+import { NavLink, useLocation, Link } from 'react-router-dom';
 import type { CryptoCoin } from '../../types';
 import CoinInfoModal from '../common/CoinInfoModal';
 import AssetForm from '../common/AssetForm';
@@ -19,7 +20,6 @@ const headerStyle: CSSProperties = {
   backgroundColor: '#011c4c'
 };
 
-
 export default function AppHeader() {
   const { crypto } = useCrypto()
   const { theme, setTheme } = useTheme()
@@ -37,6 +37,7 @@ export default function AppHeader() {
     document.addEventListener('keypress', keypress)
     return () => document.removeEventListener('keypress', keypress)
   }, [])
+  const location = useLocation();
 
   const onChange = (checked: boolean) => {
     console.log(`switch to ${checked}`, theme);
@@ -75,6 +76,22 @@ export default function AppHeader() {
         </Space>
       )}
     />
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+      <NavLink to="/" end style={{ color: '#fff', textDecoration: 'none', fontWeight: 700, fontSize: '1.25rem' }}>
+        CryptoApp
+      </NavLink>
+      <Menu
+        mode="horizontal"
+        theme="dark"
+        selectedKeys={[location.pathname]}
+        style={{ lineHeight: '60px', border: 'none', background: 'transparent' }}
+        items={[
+          { key: '/', label: <Link to="/"><span>Главная</span></Link> },
+          { key: '/portfolio', label: <Link to="/portfolio"><span>Портфель</span></Link> },
+          { key: '/assets', label: <Link to="/assets"><span>Активы</span></Link> },
+        ]}
+      />
+    </div>
     <span className="theme-mode">
       Theme:
       <Switch checkedChildren="light" unCheckedChildren="dark" defaultChecked onChange={onChange} style={{ marginLeft: '4px' }} />

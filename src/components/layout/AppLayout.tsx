@@ -1,7 +1,7 @@
 import { Layout, Spin } from "antd";
+import { Outlet } from 'react-router-dom';
 import AppHeader from './AppHeader';
 import AppSider from "./AppSider";
-import AppContent from "./AppContent";
 import { useCrypto } from "@/store/cryptoStore";
 import { useTheme } from "../../context/theme-context";
 
@@ -16,7 +16,9 @@ export default function AppLayout() {
       <AppHeader />
       <Layout>
         <AppSider />
-        <AppContent />
+        <Layout.Content style={{ padding: '1rem', paddingLeft: '335px', paddingTop: '80px', minHeight: '100vh', backgroundColor: '#072a66' }}>
+          <Outlet />
+        </Layout.Content>
       </Layout>
     </Layout>
   )
