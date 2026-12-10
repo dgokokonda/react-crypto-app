@@ -1,4 +1,4 @@
-import { Button, Alert, Typography } from 'antd';
+import { Button, Alert } from 'antd';
 import { useState } from 'react';
 
 interface ErrorFallbackProps {
